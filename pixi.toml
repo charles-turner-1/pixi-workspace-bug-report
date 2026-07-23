@@ -1,0 +1,27 @@
+[workspace]
+name = "pixi-workspace-bug-report"
+version = "0.1.0"
+description = "Minimal reproducer: a build-string regex that rattler (pixi) solves but conda/mamba fail to parse"
+channels = ["./local-channel"]
+platforms = ["osx-arm64", "linux-64", "osx-64", "linux-aarch64", "win-64"]
+
+# The poison package. rattler parses its malformed build-string-regex dependency
+# and solves happily; the same record makes conda/mamba choke (see the tasks).
+[dependencies]
+_x86_64-microarch-level = "*"
+
+[tasks]
+# 1. Export this pixi workspace to a conda environment.yml.
+export = { cmd = "pixi workspace export conda-environment exported-environment.yml", description = "Export the pixi workspace to exported-environment.yml" }
+
+# 2. Feed the exported environment.yml to conda -> reproduces the parse error.
+solve-conda = { cmd = "pixi exec --spec conda -- conda env create --dry-run -n reprotest -f exported-environment.yml", depends-on = ["export"], description = "Solve the exported env with conda (fails to parse)" }
+
+# 3. Feed the exported environment.yml to mamba -> reproduces the parse error.
+solve-mamba = { cmd = "pixi exec --spec mamba -- mamba env create --dry-run -n reprotest -f exported-environment.yml", depends-on = ["export"], description = "Solve the exported env with mamba (fails to parse)" }
+
+# Convenience: regenerate the local channel from build-channel.py.
+build-channel = { cmd = "pixi exec --spec python -- python build-channel.py", description = "Regenerate the local conda channel" }
+
+# Run the whole reproduction: export, then try both solvers.
+repro = { depends-on = ["export", "solve-mamba", "solve-conda"], description = "Full reproduction: export + solve with mamba and conda" }

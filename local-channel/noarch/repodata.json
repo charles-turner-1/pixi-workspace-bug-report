@@ -1,0 +1,37 @@
+{
+  "info": {
+    "subdir": "noarch"
+  },
+  "packages": {
+    "_x86_64-microarch-level-4-4_level1.tar.bz2": {
+      "name": "_x86_64-microarch-level",
+      "version": "4",
+      "build": "4_level1",
+      "build_number": 4,
+      "depends": [
+        "microarch-provider 1.* ^(core2|nehalem|haswell|skylake|zen5)$"
+      ],
+      "subdir": "noarch",
+      "noarch": "generic",
+      "md5": "9fb04bde9fbb664263e341f11a666a5a",
+      "sha256": "b01ce3cc9eeb1743652525de5d347c3e2d8df8215f21b0843a7769f02fc531e7",
+      "size": 342,
+      "timestamp": 0
+    },
+    "microarch-provider-1.0-zen5.tar.bz2": {
+      "name": "microarch-provider",
+      "version": "1.0",
+      "build": "zen5",
+      "build_number": 0,
+      "depends": [],
+      "subdir": "noarch",
+      "noarch": "generic",
+      "md5": "c062f3d7e4de7e87dcf21b878739742d",
+      "sha256": "5d0962de81aa866c9c83186c76ea262d322957b6527f6a52be41fd969ecdb1f3",
+      "size": 281,
+      "timestamp": 0
+    }
+  },
+  "packages.conda": {},
+  "repodata_version": 1
+}
